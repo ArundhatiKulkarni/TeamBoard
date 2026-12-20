@@ -117,7 +117,45 @@ Open the Django shell:
 python manage.py shell
 ```
 
-Create and save at least 10 `KBEntry` records with questions, answers, and categories. Use the categories `api`, `database`, `cloud`, `framework`, and `general`.
+Create at least 10 Knowledge Base entries.
+
+First, import the model:
+
+```python
+from api.models import KBEntry
+```
+
+Add sample entries:
+
+```python
+entries = [
+    ("What is Django?", "Django is a Python web framework.", "framework"),
+    ("What is REST API?", "REST API enables communication between applications using HTTP.", "api"),
+    ("What is PostgreSQL?", "PostgreSQL is an open-source relational database.", "database"),
+    ("What is Docker?", "Docker is a platform for containerizing applications.", "cloud"),
+    ("What is Django REST Framework?", "DRF is a toolkit for building APIs with Django.", "framework"),
+    ("What is an API endpoint?", "An API endpoint is a URL where an API receives requests.", "api"),
+    ("What is a database?", "A database stores and organizes information.", "database"),
+    ("What is cloud computing?", "Cloud computing provides computing services over the internet.", "cloud"),
+    ("What is Python?", "Python is a high-level programming language.", "general"),
+    ("What is JWT?", "JWT is a token-based authentication mechanism.", "api"),
+]
+
+for question, answer, category in entries:
+    KBEntry.objects.get_or_create(
+        question=question,
+        defaults={"answer": answer, "category": category}
+    )
+
+print("Knowledge Base entries created!")
+print("Total entries:", KBEntry.objects.count())
+```
+
+Exit the shell:
+
+```python
+exit()
+```
 
 Exit the shell:
 
